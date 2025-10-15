@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>產品開發流程與責任分工（Sankey）</title>
+<style>
+  :root{--bg:#0b1220;--card:#131b2e;--muted:#90a0b7;--fg:#e6ecf4;--line:#1f2a44;--acc:#64d2ff;}
+  html,body{background:var(--bg);color:var(--fg);margin:0;font:14px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial}
+  header{padding:22px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#111b33 0%,rgba(17,27,51,0) 100%)}
+  h1{margin:0 0 6px;font-size:22px}
+  h2{margin:18px 0 10px;font-size:18px}
+  h3{margin:14px 0 8px;font-size:16px}
+  p{color:var(--muted);margin:6px 0}
+  .wrap{max-width:1200px;margin:0 auto;padding:18px 20px}
+  .row{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #263356;color:#c7d7ee;margin:0 6px 6px 0}
+  table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#0f1830;color:#cfe4ff}
+  .hint{font-size:12px;color:#a9b6cc}
+  /* Sankey 與控制列 */
+  #chart{height:640px;width:100%;background:#0f1730;border:1px solid var(--line);border-radius:14px}
+  .panel{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .chk{display:inline-flex;align-items:center;gap:6px;margin-right:10px;cursor:pointer}
+  .btn{cursor:pointer;border:1px solid #2a4a6a;background:#102036;color:#cfe8ff;border-radius:8px;padding:6px 10px}
+  .legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>產品開發流程與責任分工</h1>
+    <p>包含系統概觀、生命週期、RACI、AI 與 MLOps、測試與壓力、輸出物，以及 Sankey 視覺化。</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1) 系統概觀</h2>
+    <div class="row g2">
+      <div class="card">
+        <h3>硬體</h3>
+        <ul>
+          <li>核心模組、感測器、執行器、電源與保護</li>
+          <li>通訊與 RF、天線設計</li>
+          <li>邊緣計算（SoC/NPU/GPU）、散熱與儲存</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>軟體</h3>
+        <ul>
+          <li>韌體與驅動、感測融合、控制、通訊協定</li>
+          <li>AI 感知與決策、導航與規劃</li>
+          <li>App（任務與體驗）、Cloud（機隊/任務/監控）</li>
+          <li>DevOps/MLOps：版本、部署、灰度、回滾</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2) 生命週期（EVT → DVT → PVT → OOB → MP）</h2>
+    <div class="row g3">
+      <div class="card"><h3>EVT</h3><p class="hint">原型與可行性</p>
+        <ul><li>打樣、Bring-up</li><li>關鍵模組評估</li><li>初步效能/熱/RF</li></ul>
+      </div>
+      <div class="card"><h3>DVT</h3><p class="hint">設計穩定與整合</p>
+        <ul><li>EMC/ESD/震動/環境</li><li>系統壓測</li><li>App/Cloud 整合</li></ul>
+      </div>
+      <div class="card"><h3>PVT</h3><p class="hint">製程與良率</p>
+        <ul><li>產線流程/治具/ATE</li><li>鎖版與校準</li><li>小量試產/老化</li></ul>
+      </div>
+      <div class="card"><h3>OOB</h3><p class="hint">開箱體驗</p>
+        <ul><li>首次啟動/配對/更新</li><li>權限/地圖/教學</li><li>版本一致性</li></ul>
+      </div>
+      <div class="card"><h3>MP</h3><p class="hint">量產與維運</p>
+        <ul><li>抽驗/追溯</li><li>OTA 與回滾</li><li>遙測/品質監控</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3) 角色與責任（RACI）</h2>
+    <div class="row g2">
+      <div class="card">
+        <h3>部門角色</h3>
+        <ul>
+          <li><b>RD-HW/EE/ME</b>：硬體/機構/熱/RF/電源</li>
+          <li><b>RD-FW</b>：韌體/驅動/融合/控制</li>
+          <li><b>RD-SW</b>：Edge AI / 導航/規劃</li>
+          <li><b>App</b>：行動端流程與體驗</li>
+          <li><b>Cloud/SRE</b>：任務/機隊/部署/監控</li>
+          <li><b>QA</b>：測試策略/環境/報告與放行</li>
+          <li><b>MFG</b>：製程/治具/量產/品質</li>
+          <li><b>PM</b>：需求/路線圖/風險與變更</li>
+          <li><b>Data/MLOps</b>：資料閉環/訓練/評測/上線</li>
+          <li><b>Security/Compliance</b>：資安/隱私/法規</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>活動 × RACI（節選）</h3>
+        <table>
+          <thead><tr><th>活動</th><th>R</th><th>A</th><th>C</th><th>I</th></tr></thead>
+          <tbody>
+            <tr><td>硬體原型/打樣</td><td>RD-HW</td><td>PM</td><td>RD-FW/QA</td><td>App/Cloud</td></tr>
+            <tr><td>韌體 Bring-up</td><td>RD-FW</td><td>PM</td><td>RD-HW/QA</td><td>App/Cloud</td></tr>
+            <tr><td>AI PoC/性能預估</td><td>RD-SW, Data</td><td>PM</td><td>QA/Cloud</td><td>MFG</td></tr>
+            <tr><td>整機可靠度（DVT）</td><td>QA</td><td>PM</td><td>RD-HW/RD-SW/RD-FW</td><td>MFG/Cloud</td></tr>
+            <tr><td>產線治具/ATE（PVT）</td><td>MFG</td><td>PM</td><td>QA/RD-FW</td><td>Cloud/App</td></tr>
+            <tr><td>OOB 體驗</td><td>QA, App</td><td>PM</td><td>Cloud/RD-SW</td><td>MFG</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4) AI 與 MLOps</h2>
+    <div class="row g2">
+      <div class="card">
+        <h3>資料與訓練</h3>
+        <ul>
+          <li>來源：實作/模擬、邊緣上傳、雲端回傳</li>
+          <li>治理：一致性、複核、長尾蒐集、版本化</li>
+          <li>評測：mAP/F1、MOTA/MOTP、延遲/功耗/穩定</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>部署與監控</h3>
+        <ul>
+          <li>端側 Runtime 基線與相容性</li>
+          <li>版本矩陣與灰度/回滾</li>
+          <li>遙測：FPS/延遲、資源、溫度、崩潰</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>5) 驗證與壓力測試</h2>
+    <div class="row g3">
+      <div class="card"><h3>硬體/環境</h3>
+        <ul><li>熱與功耗</li><li>震動/跌落/疲勞</li><li>RF 與通訊</li><li>電源與保護</li><li>環境/耐候</li></ul>
+      </div>
+      <div class="card"><h3>軟體/系統</h3>
+        <ul><li>長時穩定</li><li>端到端延遲/幀率</li><li>通訊可靠</li><li>Fail-safe</li><li>OTA 一致性</li></ul>
+      </div>
+      <div class="card"><h3>AI/演算法</h3>
+        <ul><li>精度與長尾</li><li>性能與功耗</li><li>魯棒與標定偏移</li><li>降級模式</li><li>隱私/合規</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>6) 各階段輸出物</h2>
+    <table>
+      <thead><tr><th>階段</th><th>輸出物</th><th>放行門檻</th></tr></thead>
+      <tbody>
+        <tr><td>EVT</td><td>樣機、Bring-up、基準效能/熱/RF、PoC、測試計畫</td><td>關鍵功能可行與風險緩解</td></tr>
+        <tr><td>DVT</td><td>整機測試報告、AI 評測、App 流程、系統壓測</td><td>穩定達標、場景覆蓋、阻斷缺陷清零</td></tr>
+        <tr><td>PVT</td><td>鎖版（FW/AI/App）、ATE/治具、工時/良率、開通 SOP</td><td>試產達標、可追溯</td></tr>
+        <tr><td>OOB</td><td>開箱腳本、體驗錄影/缺陷清單、FAQ、版本一致性</td><td>新手 0 阻力、致命 0 件</td></tr>
+        <tr><td>MP</td><td>抽驗/故障統計、OTA 節奏、遙測看板、回滾演練</td><td>品質 KPI 穩定、升級可控</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>7) 流程 Sankey 圖</h2>
+    <div class="panel card" style="margin-bottom:10px">
+      <label class="chk"><input type="checkbox" class="dept" value="RD-HW" checked><span class="legend-dot" style="background:#6aa6ff;"></span>RD-HW</label>
+      <label class="chk"><input type="checkbox" class="dept" value="RD-FW" checked><span class="legend-dot" style="background:#8ad1ff;"></span>RD-FW</label>
+      <label class="chk"><input type="checkbox" class="dept" value="RD-SW" checked><span class="legend-dot" style="background:#61e7d6;"></span>RD-SW</label>
+      <label class="chk"><input type="checkbox" class="dept" value="App" checked><span class="legend-dot" style="background:#ffd166;"></span>App</label>
+      <label class="chk"><input type="checkbox" class="dept" value="Cloud" checked><span class="legend-dot" style="background:#fca311;"></span>Cloud</label>
+      <label class="chk"><input type="checkbox" class="dept" value="QA" checked><span class="legend-dot" style="background:#95f089;"></span>QA</label>
+      <label class="chk"><input type="checkbox" class="dept" value="MFG" checked><span class="legend-dot" style="background:#ff9fb1;"></span>MFG</label>
+      <label class="chk"><input type="checkbox" class="dept" value="PM" checked><span class="legend-dot" style="background:#cbb2ff;"></span>PM</label>
+      <label class="chk"><input type="checkbox" class="dept" value="Security" checked><span class="legend-dot" style="background:#ffbe76;"></span>Security/Compliance</label>
+      <label class="chk"><input type="checkbox" class="dept" value="Data" checked><span class="legend-dot" style="background:#7ee0ff;"></span>Data/MLOps</label>
+      <button id="btnFocus" class="btn">高亮主幹</button>
+      <button id="btnReset" class="btn">重置</button>
+      <button id="btnSave" class="btn">下載 PNG</button>
+    </div>
+    <div id="chart"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+(function(){
+  const deptColor = {
+    "RD-HW":"#6aa6ff","RD-FW":"#8ad1ff","RD-SW":"#61e7d6",
+    "App":"#ffd166","Cloud":"#fca311","QA":"#95f089",
+    "MFG":"#ff9fb1","PM":"#cbb2ff","Security":"#ffbe76","Data":"#7ee0ff"
+  };
+  const nodes = [
+    { name:"需求池", dept:"PM" },
+    { name:"AI功能收斂", dept:"Data" },
+    { name:"系統設計(HW)", dept:"RD-HW" },
+    { name:"系統設計(SW)", dept:"RD-SW" },
+    { name:"EVT", dept:"RD-HW" },
+    { name:"DVT", dept:"QA" },
+    { name:"PVT", dept:"MFG" },
+    { name:"OOB", dept:"QA" },
+    { name:"MP", dept:"MFG" },
+    { name:"Security/Compliance", dept:"Security" },
+    { name:"資料閉環", dept:"Data" },
+    { name:"AI功能收斂（下一輪）", dept:"Data" }
+  ];
+  function L(s,t,v,d,a){ return {source:s,target:t,value:v,dept:d,acceptance:a}; }
+  const linksAll = [
+    L("需求池","AI功能收斂",18,"PM","情境/KPI、長尾、資料策略"),
+    L("AI功能收斂","系統設計(HW)",9,"RD-HW","感測/算力/電源/熱/RF"),
+    L("AI功能收斂","系統設計(SW)",12,"RD-SW","模型與延遲/吞吐、控制接口"),
+    L("系統設計(HW)","EVT",14,"RD-HW","打樣、Bring-up"),
+    L("系統設計(SW)","EVT",10,"RD-FW","驅動/融合 Bring-up"),
+    L("EVT","DVT",16,"QA","可靠度與壓測"),
+    L("DVT","PVT",14,"MFG","產線/治具/ATE、鎖版/校準"),
+    L("DVT","OOB",8,"QA","首次啟動/配對/更新"),
+    L("PVT","MP",18,"MFG","良率/工時、抽驗/追溯"),
+    L("OOB","MP",10,"PM","體驗放行"),
+    L("系統設計(HW)","Security/Compliance",4,"Security","認證路線"),
+    L("系統設計(SW)","Security/Compliance",4,"Security","SDL/隱私/升級策略"),
+    L("Security/Compliance","DVT",6,"Security","測試與整改"),
+    L("MP","資料閉環",8,"Data","現場長尾回傳"),
+    L("資料閉環","AI功能收斂（下一輪）",8,"Data","再訓練/灰度")
+  ];
+  let visible = new Set(Object.keys(deptColor));
+  const el = document.getElementById('chart');
+  const chart = echarts.init(el);
+  function option(){
+    const ns = nodes.map(n=>({name:n.name,value:5,itemStyle:{color:deptColor[n.dept]||'#9aa8c2'}}));
+    const ls = linksAll.filter(l=>visible.has(l.dept)).map(l=>({
+      source:l.source,target:l.target,value:l.value,dept:l.dept,acceptance:l.acceptance,
+      lineStyle:{color:deptColor[l.dept]||'#9aa8c2',opacity:0.72},emphasis:{focus:'adjacency'}
+    }));
+    return {
+      backgroundColor:'#0f1730',
+      tooltip:{trigger:'item',formatter:(p)=>{
+        if(p.dataType==='edge'){
+          return `<b>${p.data.source} → ${p.data.target}</b><br/>責任：${p.data.dept}<br/>重點：${p.data.acceptance||'—'}`;
+        }else{
+          const n = nodes.find(x=>x.name===p.data.name);
+          return `<b>${p.data.name}</b><br/>主責：${n?.dept||'—'}`;
+        }
+      }},
+      series:[{type:'sankey',nodeAlign:'justify',layoutIterations:64,draggable:true,
+        data:ns,links:ls,lineStyle:{curveness:0.5},label:{color:'#e6ecf4'}}]
+    };
+  }
+  function render(){ chart.clear(); chart.setOption(option(),true,true); }
+  render();
+
+  document.getElementById('btnFocus').addEventListener('click', ()=>{
+    const critical=new Set(["需求池|AI功能收斂","AI功能收斂|系統設計(HW)","AI功能收斂|系統設計(SW)","系統設計(HW)|EVT","系統設計(SW)|EVT","EVT|DVT","DVT|PVT","DVT|OOB","PVT|MP","OOB|MP"]);
+    chart.dispatchAction({type:'downplay'});
+    (chart.getOption().series[0].links||[]).forEach((lk,idx)=>{
+      const key=lk.source+"|"+lk.target;
+      chart.dispatchAction({type:critical.has(key)?'highlight':'downplay',seriesIndex:0,dataIndex:idx});
+    });
+  });
+  document.getElementById('btnReset').addEventListener('click', ()=>{ chart.dispatchAction({type:'downplay'}); render(); });
+  document.getElementById('btnSave').addEventListener('click', ()=>{
+    const url=chart.getDataURL({type:'png',pixelRatio:2,backgroundColor:'#0f1730'});
+    const a=document.createElement('a'); a.href=url; a.download='product_flow_sankey.png'; a.click();
+  });
+  Array.from(document.querySelectorAll('.dept')).forEach(chk=>{
+    chk.addEventListener('change',()=>{
+      visible=new Set(Array.from(document.querySelectorAll('.dept')).filter(i=>i.checked).map(i=>i.value));
+      render();
+    });
+  });
+  window.addEventListener('resize',()=>chart.resize());
+})();
+</script>
+</body>
+</html>
+

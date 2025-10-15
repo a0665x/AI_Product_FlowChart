@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Product Development Flow & R&R (Sankey)</title>
+<style>
+  :root{--bg:#0b1220;--card:#131b2e;--muted:#90a0b7;--fg:#e6ecf4;--line:#1f2a44;--acc:#64d2ff;}
+  html,body{background:var(--bg);color:var(--fg);margin:0;font:14px/1.6 system-ui,Segoe UI,Roboto,Helvetica,Arial}
+  header{padding:22px 20px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#111b33 0%,rgba(17,27,51,0) 100%)}
+  h1{margin:0 0 6px;font-size:22px}
+  h2{margin:18px 0 10px;font-size:18px}
+  h3{margin:14px 0 8px;font-size:16px}
+  p{color:var(--muted);margin:6px 0}
+  .wrap{max-width:1200px;margin:0 auto;padding:18px 20px}
+  .row{display:grid;gap:14px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+  .pill{display:inline-block;padding:4px 10px;border-radius:999px;border:1px solid #263356;color:#c7d7ee;margin:0 6px 6px 0}
+  table{width:100%;border-collapse:collapse;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  th{background:#0f1830;color:#cfe4ff}
+  .hint{font-size:12px;color:#a9b6cc}
+  #chart{height:640px;width:100%;background:#0f1730;border:1px solid var(--line);border-radius:14px}
+  .panel{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .chk{display:inline-flex;align-items:center;gap:6px;margin-right:10px;cursor:pointer}
+  .btn{cursor:pointer;border:1px solid #2a4a6a;background:#102036;color:#cfe8ff;border-radius:8px;padding:6px 10px}
+  .legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <h1>Product Development Flow & Responsibilities</h1>
+    <p>Includes system overview, lifecycle, RACI, AI & MLOps, testing & stress, deliverables, and a Sankey visualization.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card">
+    <h2>1) System Overview</h2>
+    <div class="row g2">
+      <div class="card">
+        <h3>Hardware</h3>
+        <ul>
+          <li>Core modules, sensors, actuators, power & protection</li>
+          <li>Communications & RF, antenna design</li>
+          <li>Edge compute (SoC/NPU/GPU), thermal, storage</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Software</h3>
+        <ul>
+          <li>Firmware & drivers, sensor fusion, control, protocols</li>
+          <li>AI perception & decision, navigation & planning</li>
+          <li>App (workflow & UX), Cloud (fleet/tasks/monitoring)</li>
+          <li>DevOps/MLOps: versioning, deployment, canary, rollback</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2) Lifecycle (EVT → DVT → PVT → OOB → MP)</h2>
+    <div class="row g3">
+      <div class="card"><h3>EVT</h3><p class="hint">Prototype & feasibility</p>
+        <ul><li>Bring-up</li><li>Key module eval</li><li>Baseline perf/thermal/RF</li></ul>
+      </div>
+      <div class="card"><h3>DVT</h3><p class="hint">Design stability & integration</p>
+        <ul><li>EMC/ESD/vibration/environment</li><li>System stress</li><li>App/Cloud integration</li></ul>
+      </div>
+      <div class="card"><h3>PVT</h3><p class="hint">Process & yield</p>
+        <ul><li>Line/fixtures/ATE</li><li>Version lock & calibration</li><li>Pilot run/aging</li></ul>
+      </div>
+      <div class="card"><h3>OOB</h3><p class="hint">Out-of-box experience</p>
+        <ul><li>First run/pairing/update</li><li>Permissions/maps/tutorial</li><li>Version consistency</li></ul>
+      </div>
+      <div class="card"><h3>MP</h3><p class="hint">Mass production & operations</p>
+        <ul><li>Sampling & traceability</li><li>OTA & rollback</li><li>Telemetry & quality monitoring</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3) Roles & Responsibilities (RACI)</h2>
+    <div class="row g2">
+      <div class="card">
+        <h3>Functions</h3>
+        <ul>
+          <li><b>RD-HW/EE/ME</b>: hardware/mech/thermal/RF/power</li>
+          <li><b>RD-FW</b>: firmware/drivers/fusion/control</li>
+          <li><b>RD-SW</b>: edge AI, navigation/planning</li>
+          <li><b>App</b>: mobile workflow & UX</li>
+          <li><b>Cloud/SRE</b>: fleet/tasks/deploy/monitor</li>
+          <li><b>QA</b>: strategy/env/reports & sign-off</li>
+          <li><b>MFG</b>: process/fixtures/MP/quality</li>
+          <li><b>PM</b>: requirements/roadmap/risk & change</li>
+          <li><b>Data/MLOps</b>: data loop/train/eval/release</li>
+          <li><b>Security/Compliance</b>: security/privacy/regulatory</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Activities × RACI (excerpt)</h3>
+        <table>
+          <thead><tr><th>Activity</th><th>R</th><th>A</th><th>C</th><th>I</th></tr></thead>
+          <tbody>
+            <tr><td>HW prototype</td><td>RD-HW</td><td>PM</td><td>RD-FW/QA</td><td>App/Cloud</td></tr>
+            <tr><td>FW bring-up</td><td>RD-FW</td><td>PM</td><td>RD-HW/QA</td><td>App/Cloud</td></tr>
+            <tr><td>AI PoC/perf estimate</td><td>RD-SW, Data</td><td>PM</td><td>QA/Cloud</td><td>MFG</td></tr>
+            <tr><td>System reliability (DVT)</td><td>QA</td><td>PM</td><td>RD-HW/RD-SW/RD-FW</td><td>MFG/Cloud</td></tr>
+            <tr><td>Fixtures/ATE (PVT)</td><td>MFG</td><td>PM</td><td>QA/RD-FW</td><td>Cloud/App</td></tr>
+            <tr><td>OOB experience</td><td>QA, App</td><td>PM</td><td>Cloud/RD-SW</td><td>MFG</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4) AI & MLOps</h2>
+    <div class="row g2">
+      <div class="card">
+        <h3>Data & Training</h3>
+        <ul>
+          <li>Sources: field/sim, edge upload, cloud return</li>
+          <li>Governance: consistency, review, long-tail, versioning</li>
+          <li>Metrics: mAP/F1, MOTA/MOTP, latency/power/stability</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Deployment & Monitoring</h3>
+        <ul>
+          <li>Runtime baseline & compatibility</li>
+          <li>Version matrix, canary/rollback</li>
+          <li>Telemetry: FPS/latency, resources, temperature, crashes</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>5) Testing & Stress</h2>
+    <div class="row g3">
+      <div class="card"><h3>Hardware/Env</h3>
+        <ul><li>Thermal & power</li><li>Vibration/drop/fatigue</li><li>RF & comms</li><li>Power & protection</li><li>Environmental</li></ul>
+      </div>
+      <div class="card"><h3>Software/System</h3>
+        <ul><li>Long-run stability</li><li>End-to-end latency/FPS</li><li>Comms reliability</li><li>Fail-safe</li><li>OTA consistency</li></ul>
+      </div>
+      <div class="card"><h3>AI/Algorithms</h3>
+        <ul><li>Accuracy & long-tail</li><li>Performance & power</li><li>Robustness & calibration drift</li><li>Degraded modes</li><li>Privacy/compliance</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>6) Deliverables</h2>
+    <table>
+      <thead><tr><th>Phase</th><th>Deliverables</th><th>Gate</th></tr></thead>
+      <tbody>
+        <tr><td>EVT</td><td>Prototype, bring-up, baseline perf/thermal/RF, PoC, test plan</td><td>Feasibility & risk mitigation</td></tr>
+        <tr><td>DVT</td><td>System test report, AI eval, app flows, stress report</td><td>Stability, coverage, zero blockers</td></tr>
+        <tr><td>PVT</td><td>Locked versions (FW/AI/App), ATE/fixtures, yield/cost, activation SOP</td><td>Pilot pass, traceability</td></tr>
+        <tr><td>OOB</td><td>Script, UX recording/defects, FAQ, version consistency</td><td>Frictionless first-run</td></tr>
+        <tr><td>MP</td><td>Sampling/failure stats, OTA cadence, telemetry board, rollback drill</td><td>Stable quality KPIs</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>7) Sankey</h2>
+    <div class="panel card" style="margin-bottom:10px">
+      <label class="chk"><input type="checkbox" class="dept" value="RD-HW" checked><span class="legend-dot" style="background:#6aa6ff;"></span>RD-HW</label>
+      <label class="chk"><input type="checkbox" class="dept" value="RD-FW" checked><span class="legend-dot" style="background:#8ad1ff;"></span>RD-FW</label>
+      <label class="chk"><input type="checkbox" class="dept" value="RD-SW" checked><span class="legend-dot" style="background:#61e7d6;"></span>RD-SW</label>
+      <label class="chk"><input type="checkbox" class="dept" value="App" checked><span class="legend-dot" style="background:#ffd166;"></span>App</label>
+      <label class="chk"><input type="checkbox" class="dept" value="Cloud" checked><span class="legend-dot" style="background:#fca311;"></span>Cloud</label>
+      <label class="chk"><input type="checkbox" class="dept" value="QA" checked><span class="legend-dot" style="background:#95f089;"></span>QA</label>
+      <label class="chk"><input type="checkbox" class="dept" value="MFG" checked><span class="legend-dot" style="background:#ff9fb1;"></span>MFG</label>
+      <label class="chk"><input type="checkbox" class="dept" value="PM" checked><span class="legend-dot" style="background:#cbb2ff;"></span>PM</label>
+      <label class="chk"><input type="checkbox" class="dept" value="Security" checked><span class="legend-dot" style="background:#ffbe76;"></span>Security/Compliance</label>
+      <label class="chk"><input type="checkbox" class="dept" value="Data" checked><span class="legend-dot" style="background:#7ee0ff;"></span>Data/MLOps</label>
+      <button id="btnFocus" class="btn">Highlight Core</button>
+      <button id="btnReset" class="btn">Reset</button>
+      <button id="btnSave" class="btn">Download PNG</button>
+    </div>
+    <div id="chart"></div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+<script>
+(function(){
+  const deptColor = {
+    "RD-HW":"#6aa6ff","RD-FW":"#8ad1ff","RD-SW":"#61e7d6",
+    "App":"#ffd166","Cloud":"#fca311","QA":"#95f089",
+    "MFG":"#ff9fb1","PM":"#cbb2ff","Security":"#ffbe76","Data":"#7ee0ff"
+  };
+  const nodes = [
+    { name:"Backlog", dept:"PM" },
+    { name:"AI Convergence", dept:"Data" },
+    { name:"System Design (HW)", dept:"RD-HW" },
+    { name:"System Design (SW)", dept:"RD-SW" },
+    { name:"EVT", dept:"RD-HW" },
+    { name:"DVT", dept:"QA" },
+    { name:"PVT", dept:"MFG" },
+    { name:"OOB", dept:"QA" },
+    { name:"MP", dept:"MFG" },
+    { name:"Security/Compliance", dept:"Security" },
+    { name:"Data Loop", dept:"Data" },
+    { name:"AI Convergence (Next Cycle)", dept:"Data" }
+  ];
+  function L(s,t,v,d,a){ return {source:s,target:t,value:v,dept:d,acceptance:a}; }
+  const linksAll = [
+    L("Backlog","AI Convergence",18,"PM","Use cases/KPIs, long-tail, data strategy"),
+    L("AI Convergence","System Design (HW)",9,"RD-HW","Sensors/compute/power/thermal/RF"),
+    L("AI Convergence","System Design (SW)",12,"RD-SW","Model & latency/throughput, control I/F"),
+    L("System Design (HW)","EVT",14,"RD-HW","Prototype & bring-up"),
+    L("System Design (SW)","EVT",10,"RD-FW","Drivers/fusion bring-up"),
+    L("EVT","DVT",16,"QA","Reliability & stress"),
+    L("DVT","PVT",14,"MFG","Line/fixtures/ATE, lock & calibration"),
+    L("DVT","OOB",8,"QA","First-run/pairing/update"),
+    L("PVT","MP",18,"MFG","Yield/cycle, sampling/traceability"),
+    L("OOB","MP",10,"PM","Experience sign-off"),
+    L("System Design (HW)","Security/Compliance",4,"Security","Cert path"),
+    L("System Design (SW)","Security/Compliance",4,"Security","SDL/privacy/update policy"),
+    L("Security/Compliance","DVT",6,"Security","Testing & remediation"),
+    L("MP","Data Loop",8,"Data","Field long-tail feedback"),
+    L("Data Loop","AI Convergence (Next Cycle)",8,"Data","Retrain/canary")
+  ];
+  let visible = new Set(Object.keys(deptColor));
+  const el = document.getElementById('chart');
+  const chart = echarts.init(el);
+  function option(){
+    const ns = nodes.map(n=>({name:n.name,value:5,itemStyle:{color:deptColor[n.dept]||'#9aa8c2'}}));
+    const ls = linksAll.filter(l=>visible.has(l.dept)).map(l=>({
+      source:l.source,target:l.target,value:l.value,dept:l.dept,acceptance:l.acceptance,
+      lineStyle:{color:deptColor[l.dept]||'#9aa8c2',opacity:0.72},emphasis:{focus:'adjacency'}
+    }));
+    return {
+      backgroundColor:'#0f1730',
+      tooltip:{trigger:'item',formatter:(p)=>{
+        if(p.dataType==='edge'){
+          return `<b>${p.data.source} → ${p.data.target}</b><br/>Owner: ${p.data.dept}<br/>Note: ${p.data.acceptance||'-'}`;
+        }else{
+          const n = nodes.find(x=>x.name===p.data.name);
+          return `<b>${p.data.name}</b><br/>Owner: ${n?.dept||'-'}`;
+        }
+      }},
+      series:[{type:'sankey',nodeAlign:'justify',layoutIterations:64,draggable:true,
+        data:ns,links:ls,lineStyle:{curveness:0.5},label:{color:'#e6ecf4'}}]
+    };
+  }
+  function render(){ chart.clear(); chart.setOption(option(),true,true); }
+  render();
+
+  document.getElementById('btnFocus').addEventListener('click', ()=>{
+    const critical=new Set(["Backlog|AI Convergence","AI Convergence|System Design (HW)","AI Convergence|System Design (SW)","System Design (HW)|EVT","System Design (SW)|EVT","EVT|DVT","DVT|PVT","DVT|OOB","PVT|MP","OOB|MP"]);
+    chart.dispatchAction({type:'downplay'});
+    (chart.getOption().series[0].links||[]).forEach((lk,idx)=>{
+      const key=lk.source+"|"+lk.target;
+      chart.dispatchAction({type:critical.has(key)?'highlight':'downplay',seriesIndex:0,dataIndex:idx});
+    });
+  });
+  document.getElementById('btnReset').addEventListener('click', ()=>{ chart.dispatchAction({type:'downplay'}); render(); });
+  document.getElementById('btnSave').addEventListener('click', ()=>{
+    const url=chart.getDataURL({type:'png',pixelRatio:2,backgroundColor:'#0f1730'});
+    const a=document.createElement('a'); a.href=url; a.download='product_flow_sankey.png'; a.click();
+  });
+  Array.from(document.querySelectorAll('.dept')).forEach(chk=>{
+    chk.addEventListener('change',()=>{
+      visible=new Set(Array.from(document.querySelectorAll('.dept')).filter(i=>i.checked).map(i=>i.value));
+      render();
+    });
+  });
+  window.addEventListener('resize',()=>chart.resize());
+})();
+</script>
+</body>
+</html>
+
